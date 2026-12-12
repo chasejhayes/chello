@@ -1,7 +1,16 @@
 import { useEffect, useState } from "react"
 import axios from "axios"
+import type { UserProps, Position } from "./types"
 
-const User = ({ user, userRole }) => {
+interface User {
+  firstName: string;
+  lastName: string,
+  position: Position | null
+}
+
+
+
+const User = ({ user, userRole }: UserProps) => {
 
   return (
     <div>
@@ -14,18 +23,20 @@ const User = ({ user, userRole }) => {
 
 function App() {
 
+  
+
   const [user, setUser] = useState('');
-  const [userRole, setUserRole] = useState('')
+  const [userRole, setUserRole] = useState<Position | null>(null)
 
 
   useEffect(() => {
     async function getUser() {
       try {
-        const res = await axios.get('/api/user')
+        const res = await axios.get<User>('/api/user')
         if (res) {
           const userData = res.data;
           setUser(`${userData.firstName} ${userData.lastName}`)
-          setUserRole(`${userData.position}`)
+          setUserRole(userData.position)
           console.log(res.data)
 
         }
@@ -33,7 +44,6 @@ function App() {
         console.log(error)
       }
     }
-
     getUser()
   }, [])
 

@@ -1,10 +1,9 @@
 type Position = "Manager" | "Team Leader" | "Junior" | "Dev";
 
 
-interface User{
+export interface User{
     firstName: string;
     lastName: string;
     position: Position;
 }
 
-export {User};

@@ -7,3 +7,18 @@ export interface User{
     position: Position;
 }
 
+
+
+export interface NewBoard{
+    name: string;
+    creator: string;
+    dueDate: string;
+    urgent: boolean;
+    tasks: string[];
+}
+
+export interface Boards extends NewBoard{
+    id: string;
+}
+
+

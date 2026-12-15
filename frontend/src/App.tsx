@@ -24,14 +24,43 @@ const User = ({ user, userRole }: UserProps) => {
 
 }
 
+const Boards = ({boards}: {boards: Board[]}) => {
+
+  return (
+      <div id="board_display">
+        <ul id="board_cards">
+          {boards.map((boards) =>
+          <li id="board_item" key={boards.id}>
+            <p className="title">{boards.name}</p>
+            <p>Created by:{boards.creator}</p>
+            <p>Due:{boards.dueDate}</p>
+            <p>{boards.urgent}</p>
+            <ul>{boards.tasks.map(task => <li>{task}</li> )}</ul>
+            </li>)}
+        </ul>
+      </div>
+
+  )
+}
+
+
+    // name: string;
+    // creator: string;
+    // dueDate: string;
+    // urgent: boolean;
+    // tasks: string[];
+
+
 function App() {
 
   
 
   const [user, setUser] = useState('');
   const [userRole, setUserRole] = useState<Position | null>(null)
+  // const [boards, setBoards] = useState<Board[]>([{
+  //   name: "c", creator: "c", dueDate:"10/02/1992", urgent: true, tasks: ["a", "b"], id: "234324"
+  // }])
   const [boards, setBoards] = useState<Board[]>([])
-
 
 
   useEffect(() => {
@@ -58,10 +87,9 @@ function App() {
         const res = await axios.get<Board[]>('/api/boards')
         if(res){
           const boardData = res.data;
-             console.log('got boards')
-          console.log(boardData)
+          console.log(res.data)
+
           setBoards(boardData)
-          console.log(boards)
         }
       } catch (error) {
         console.log(error)
@@ -71,6 +99,7 @@ function App() {
     getBoards()
   }, [])
 
+   console.log(boards)
 
 
   return (
@@ -78,15 +107,11 @@ function App() {
       <div id="profile_view">
          <User user={user} userRole={userRole} />
       </div>
-      <div id="board_view">
-        <div id="form">Form goes here</div>
-        <div id="boards">
-          <ul>
-            {boards.map(board => {
-              <li key={board.id}>{board.name}</li>
-            })}
-          </ul>
+      <div id="main_page">
+        <div 
+        id="form">Form goes here
         </div>
+        <Boards boards={boards}/>
       </div>
     </div>
   )

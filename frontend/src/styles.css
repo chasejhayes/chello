@@ -1,3 +1,8 @@
+*{
+    list-style: none;
+}
+
+
 #profile_view {
     background-color: lightblue;
     outline: black solid 2px;
@@ -7,7 +12,7 @@
 
 }
 
-#board_view{
+#main_page{
     background-color: whitesmoke;
     outline: black solid 2px;
     height: 100vh;
@@ -20,3 +25,24 @@
     display: flex;
     gap: 5px
 }
+
+#board_display{
+    display: flex;
+}
+
+#board_cards{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#board_item{
+    outline: black solid 2px;
+    background-color: white;
+    padding: 20px
+}
+
+.title{
+    font-weight: 600;
+}
+

@@ -18,3 +18,12 @@ export interface NewBoard{
 export interface Board extends NewBoard{
     id: string;
 }
+
+
+export interface User {
+  firstName: string;
+  lastName: string,
+  position: Position | null
+}
+
+

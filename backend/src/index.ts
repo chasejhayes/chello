@@ -30,7 +30,7 @@ const boards: Boards[] = [
         creator: "ChaseH",
         dueDate: "03/18/1900",
         urgent: true,
-        tasks: ["Feed cats", "Bath snake", "break up with Maddie"],
+        tasks: ["Feed cats", "Bath snake", "break up with gf"],
         id: "jroi32344"
     },
 

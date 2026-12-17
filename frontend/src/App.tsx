@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react"
 import axios from "axios"
-import type { Position, Board, User} from "./types"
+import type { Position, Board, User } from "./types"
 import './styles.css'
 import { Boards } from "./components/Boards"
 import { UserInfo } from "./components/User"
+import { AddBoardForm } from "./components/AddBoardForm"
 
 
 
@@ -33,10 +34,10 @@ function App() {
   }, [])
 
   useEffect(() => {
-    async function getBoards(){
+    async function getBoards() {
       try {
         const res = await axios.get<Board[]>('/api/boards')
-        if(res){
+        if (res) {
           const boardData = res.data;
           setBoards(boardData)
         }
@@ -50,15 +51,16 @@ function App() {
 
 
   return (
-    <div id="container"> 
+    <div id="container">
       <div id="profile_view">
-         <UserInfo user={user} userRole={userRole} />
+        <UserInfo user={user} userRole={userRole} />
       </div>
       <div id="main_page">
-        <div 
-        id="form">Form goes here
+        <div
+          id="form">
+          <AddBoardForm setBoards={setBoards} boards={boards} />
         </div>
-        <Boards boards={boards}/>
+        <Boards boards={boards} />
       </div>
     </div>
   )

@@ -7,6 +7,15 @@ export interface User{
     position: Position;
 }
 
+// Postman test json
+// {
+//     "name": "test",
+//     "creator": "test",
+//     "dueDate": "10/19/2012",
+//     "urgent": false,
+//     "tasks": ["a", "b", "c"]
+// }
+
 
 
 export interface NewBoard{

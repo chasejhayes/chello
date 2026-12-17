@@ -12,8 +12,13 @@ export interface NewBoard{
     creator: string;
     dueDate: string;
     urgent: boolean;
-    tasks: string[];
+    tasks?: string[];
 } 
+
+export interface NewBoardProps{
+  boards: Board[],
+  setBoards: NewBoard
+}
 
 export interface Board extends NewBoard{
     id: string;

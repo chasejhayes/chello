@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { NewBoard } from './types.ts';
+import type { NewBoard } from './types.ts';
 
 const NewBoardSchema = z.object({
     name: z.string(),

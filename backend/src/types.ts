@@ -17,8 +17,10 @@ export interface NewBoard{
     tasks: string[];
 }
 
-export interface Boards extends NewBoard{
+export interface Board extends NewBoard{
     id: string;
 }
+
+
 
 

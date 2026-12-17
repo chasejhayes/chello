@@ -1,5 +1,5 @@
 import { boards } from "../data.ts";
-import type { Board } from "../types.ts";
+import type { Board, NewBoard } from "../types.ts";
 
 const boardsData: Board[] = boards;
 
@@ -7,8 +7,16 @@ const getBoards = (): Board[] => {
     return boardsData;
 };
 
-const addBoard = () => {
-    return null;
+const addBoard = (addedBoard: NewBoard): Board => {
+
+    const newBoard = {
+        id: Math.random().toString(36).substring(2, 10),
+        ...addedBoard
+    };
+
+    boardsData.push(newBoard);
+    return newBoard;
+    
 };
 
 const findById = (id: string): Board | undefined => {

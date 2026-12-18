@@ -17,7 +17,7 @@ export interface NewBoard{
 
 export interface NewBoardProps{
   boards: Board[],
-  setBoards: NewBoard
+  setBoards: React.Dispatch<React.SetStateAction<Board[]>>
 }
 
 export interface Board extends NewBoard{

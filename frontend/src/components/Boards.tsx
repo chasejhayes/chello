@@ -13,7 +13,8 @@ export const Boards = ({boards}: {boards: Board[]}) => {
             <p>Created by:{boards.creator}</p>
             <p>Due:{boards.dueDate}</p>
             <p>{boards.urgent}</p>
-            <ul>{boards.tasks.map(task => <li key={task}>{task}</li> )}</ul>
+            <div>{boards.tasks ?
+            <ul>{boards.tasks.map(task => <li key={task}>{task}</li> )}</ul> : null }</div>
             </li>)}
         </ul>
       </div>

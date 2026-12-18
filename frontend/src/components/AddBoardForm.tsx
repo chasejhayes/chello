@@ -1,5 +1,5 @@
 import { useState } from "react"
-import type { NewBoardProps } from "../types"
+import type { NewBoardProps} from "../types"
 
 // export interface NewBoard{
 //     name: string;
@@ -10,7 +10,7 @@ import type { NewBoardProps } from "../types"
 // } 
 
 
-export const AddBoardForm = ({setBoards, boards}: NewBoardProps) => {
+export const AddBoardForm = ({setBoards, boards}: NewBoardProps)=> {
 
     const [name, setName] = useState('')
     const [creator, setCreator] = useState('')
@@ -24,10 +24,13 @@ export const AddBoardForm = ({setBoards, boards}: NewBoardProps) => {
             name: name,
             creator: creator,
             dueDate: dueDate,
-            urgent: urgent
+            urgent: urgent,
+            id: "123"
         }
 
-        setBoards(...boards, boardToAdd)
+        const newBoards = [boardToAdd, ...boards]
+
+        setBoards(newBoards)
         setName('')
         setCreator('')
         setDueDate('')
@@ -57,6 +60,8 @@ export const AddBoardForm = ({setBoards, boards}: NewBoardProps) => {
 
                 <input type="radio" id="urgentFalse" name="urgentButton" value="false" onChange={() => setUrgent(false)} />
                 <label htmlFor="urgentFalse">false</label>
+
+                <button type="submit">Submit</button>
 
             </form>
         </div >
